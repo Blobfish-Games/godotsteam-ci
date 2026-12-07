@@ -3,10 +3,13 @@ LABEL author="https://github.com/aBARICHELLO/godot-ci/graphs/contributors"
 
 USER root
 ENV DEBIAN_FRONTEND=noninteractive
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
+ENV DOTNET_NOLOGO=1
 RUN apt-get update && apt-get -y upgrade
 RUN apt-get install -y --no-install-recommends \
     xvfb libxcursor-dev libxinerama-dev libxi-dev \
     ca-certificates \
+    dotnet-sdk-8.0 \
     git \
     git-lfs \
     python3 \
@@ -18,18 +21,9 @@ RUN apt-get install -y --no-install-recommends \
     xz-utils
 RUN rm -rf /var/lib/apt/lists/*
 
-ARG GODOT_VERSION="3.7"
-ARG RELEASE_NAME="dev1"
-
-RUN wget https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-${RELEASE_NAME}/Godot_v${GODOT_VERSION}-${RELEASE_NAME}_x11.64.zip \
-    && mkdir ~/.cache \
-    && unzip Godot_v${GODOT_VERSION}-${RELEASE_NAME}_x11.64.zip \
-    && mv Godot_v${GODOT_VERSION}-${RELEASE_NAME}_x11.64 /usr/local/bin/godot \
-    && rm -f Godot_v${GODOT_VERSION}-${RELEASE_NAME}_x11.64.zip
-
 # Setup godotpcktool
 RUN wget https://github.com/hhyyrylainen/GodotPckTool/releases/download/v2.1/godotpcktool \
     && chmod u+x godotpcktool \
     && mv godotpcktool /usr/bin/
 
-RUN xvfb-run godot -e -q
+RUN dotnet --info
