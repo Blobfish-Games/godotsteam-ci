@@ -8,6 +8,7 @@ ENV DOTNET_NOLOGO=1
 RUN apt-get update && apt-get -y upgrade
 RUN apt-get install -y --no-install-recommends \
     xvfb libxcursor-dev libxinerama-dev libxi-dev \
+    libdbus-1-3 libxrandr2 libgl1 libgssapi-krb5-2 \
     ca-certificates \
     dotnet-sdk-8.0 \
     git \
